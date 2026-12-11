@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Libros, autores y novedades de la editorial.">
+  <title>Editorial — Libros y novedades</title>
+  <link rel="stylesheet" href="css/estilo.css">
+<script defer src="js/funciones.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" id="cabecera">
+    <div class="barra">
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a class="marca" href="#/" aria-label="Editorial, inicio">EDITORIAL</a>
+        <button id="boton-libros" type="button"
+          aria-expanded="false" aria-controls="menu-libros">
+          Libros
+        </button>
+        <a href="#/autores">Autores</a>
+        <a href="#/quienes-somos">Quiénes somos</a>
+      </nav>
+
+      <div class="utilidades">
+        <button id="boton-buscar" type="button" aria-haspopup="dialog">Buscar</button>
+        <button id="boton-bolsa" type="button" aria-haspopup="dialog">Bolsa</button>
+        <a href="#/mi-cuenta">Mi cuenta</a>
+      </div>
+    </div>
+
+    <nav id="menu-libros" class="desplegable" aria-label="Menú de libros" hidden>
+      <a href="#/libros">Todos los libros</a>
+      <a href="#/novedades">Novedades</a>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1"></main>
+
+  <dialog id="bolsa" class="bolsa" aria-labelledby="titulo-bolsa">
+    <div class="panel">
+      <header class="panel-cabecera">
+        <h2 id="titulo-bolsa">Bolsa</h2>
+        <button class="cerrar" type="button" data-cerrar
+          aria-label="Cerrar bolsa" autofocus>×</button>
+      </header>
+      <div id="contenido-bolsa" class="panel-cuerpo"></div>
+      <footer class="panel-pie">
+        <p id="subtotal" class="subtotal" aria-live="polite" hidden></p>
+        <p id="aviso-bolsa" class="nota" hidden>
+          Bolsa de demostración. No se realizan compras.
+        </p>
+        <button class="subrayado" type="button" data-cerrar>
+          Continuar comprando
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="buscar" class="buscador" aria-labelledby="titulo-buscar">
+    <div class="buscador-interior">
+      <header class="panel-cabecera">
+        <h2 id="titulo-buscar">Buscar</h2>
+        <button class="cerrar" type="button" data-cerrar
+          aria-label="Cerrar búsqueda">×</button>
+      </header>
+      <label for="consulta">Título o autor</label>
+      <input id="consulta" type="search" autocomplete="off" autofocus>
+      <p id="total-resultados" role="status"></p>
+      <ul id="resultados"></ul>
+    </div>
+  </dialog>
+
+  <noscript>Activa JavaScript para ver el catálogo y usar la bolsa.</noscript>
+</body>
+</html>
