@@ -1,0 +1,538 @@
+/* ==========================================================================
+   ÍNDICE
+   1. Fuentes y variables
+   2. Reset y base
+   3. Utilidades generales
+   4. Cabecera (logo + navegación)
+   5. Inicio: texto de bienvenida
+   6. Inicio: marquesina
+   7. Inicio: novedades
+   8. Portadas (imágenes de libros)
+   9. Catálogo de libros
+   10. Detalle de libro
+   11. Botones, píldoras y cantidad
+   12. Autores
+   13. Mi cuenta (formularios)
+   14. Quiénes somos y newsletter
+   15. Pie de página
+   16. Bolsa (panel lateral)
+   17. Buscador
+   18. Responsive (900px y 700px)
+   19. Movimiento reducido
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. FUENTES Y VARIABLES
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --papel: #fbfcf7;
+  --coral: #ff7247;
+  --naranja-texto: #a93716;
+  --grafito: #333532;
+  --linea: #c5c7be;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter", Arial, sans-serif;
+}
+
+
+/* ==========================================================================
+   2. RESET Y BASE
+   ========================================================================== */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;           /* el pie siempre queda abajo */
+  margin: 0;
+  background: var(--papel);
+  color: #111;
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+main { flex: 1; }
+#contenido:focus { outline: none; }
+
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+button, input { font: inherit; }
+button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled { cursor: not-allowed; color: #666; }
+
+/* Hover / activo en naranja */
+a:hover, button:not(:disabled):hover,
+a:active, button:not(:disabled):active,
+.activo, label:focus-within { color: var(--naranja-texto); }
+
+:focus-visible {
+  outline: 2px solid var(--naranja-texto);
+  outline-offset: 4px;
+}
+
+/* Campos de formulario: solo línea inferior */
+input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--grafito);
+  border-radius: 0;
+  background: transparent;
+  color: var(--naranja-texto);
+}
+/* Al seleccionar: SIN recuadro, solo la línea de abajo en naranja */
+input:not([type="checkbox"]):focus,
+input:not([type="checkbox"]):focus-visible {
+  outline: none;
+  border-bottom-color: var(--coral);
+  box-shadow: 0 1px 0 var(--coral);
+}
+input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--coral); }
+input::selection { color: #111; background: var(--coral); }
+
+
+/* ==========================================================================
+   3. UTILIDADES GENERALES
+   ========================================================================== */
+.subrayado, .activo { text-decoration: underline; text-underline-offset: 4px; }
+.nota { color: var(--grafito); font-size: 14px; }
+.estado { color: var(--naranja-texto); }
+.etiqueta { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.titulo-grande { font: clamp(60px, 6.95vw, 120px)/.95 var(--serif); letter-spacing: -.04em; }
+
+.salto { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 12px; background: var(--papel); }
+.salto:not(:focus) { transform: translateY(-160%); }
+
+.imagen-faltante {
+  display: grid;
+  width: 100%;
+  min-height: 100px;
+  padding: 8px;
+  place-items: center;
+  background: #e8e8e3;
+  color: var(--grafito);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   4. CABECERA (logo + navegación)
+   El logo va fuera de .barra para que la línea horizontal
+   (border-bottom de .barra) empiece justo donde acaba el logo.
+   ========================================================================== */
+.cabecera {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  padding-left: clamp(12px, 1.5vw, 24px);
+}
+
+/* Logo circular (fondo transparente) */
+.logo {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 66px;
+  height: 66px;
+  padding: 10px;
+  margin-bottom: -12px;          /* sobresale por debajo de la línea */
+}
+.logo img { width: 100%; height: 100%; }
+.logo:hover, .logo:active { color: inherit; }
+
+/* Barra con la línea inferior */
+.barra {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 clamp(16px, 2.3vw, 36px);
+  min-height: 44px;
+  margin-left: -5px;             /* la línea “toca” el borde del círculo */
+  padding: 0 3.33% 0 clamp(24px, 6vw, 96px);
+  border-bottom: 1px solid var(--linea);
+}
+.navegacion, .utilidades {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(16px, 2.3vw, 36px);
+}
+.navegacion { font-weight: 500; }
+.barra a, .desplegable a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* Menú desplegable de Libros */
+.item-libros { position: relative; }
+.desplegable {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--papel);
+  padding: 0 14px 0 0;
+}
+.desplegable a { display: flex; }
+.desplegable a:last-child { color: var(--naranja-texto); }
+
+
+/* ==========================================================================
+   5. INICIO: TEXTO DE BIENVENIDA
+   ========================================================================== */
+.bienvenida {
+  padding: clamp(36px, 6vw, 110px) 3.33% clamp(16px, 2vw, 32px);
+}
+.bienvenida h1 {
+  font: clamp(44px, 8.6vw, 170px)/.98 var(--serif);
+  letter-spacing: -.035em;
+}
+.bienvenida a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   6. INICIO: MARQUESINA
+   ========================================================================== */
+.marquesina {
+  display: flex;
+  align-items: center;
+  min-height: clamp(60px, 6vw, 100px);
+  padding: 8px 2.78%;
+  border: 1px solid var(--linea);
+  overflow: hidden;
+}
+.marquesina-ventana { flex: 1; min-width: 0; overflow: hidden; }
+
+.marquesina-pista {
+  display: flex;
+  width: max-content;
+  font: clamp(30px, 3.06vw, 60px)/1.05 var(--serif);
+  white-space: nowrap;
+  animation: desplazar 24s linear infinite;
+}
+.marquesina-pista span { padding-inline: clamp(40px, 12vw, 150px); }
+
+@keyframes desplazar { to { transform: translateX(-50%); } }
+
+
+/* ==========================================================================
+   7. INICIO: NOVEDADES
+   ========================================================================== */
+.novedades { padding: clamp(28px, 3.9vw, 66px) 2.78% 5.35vw; }
+.novedades-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.novedades-cabecera a { display: inline-flex; align-items: center; min-height: 44px; }
+.novedades-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.tarjeta { display: block; min-width: 0; }
+.tarjeta-imagen {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  aspect-ratio: 1;
+  padding-top: 3%;
+  overflow: hidden;
+}
+.tarjeta-autor { margin-top: 10px; font-family: var(--serif); }
+.tarjeta h2 { font-size: 15px; line-height: 1.25; }
+.tarjeta-precio { margin-top: 3px; }
+
+
+/* ==========================================================================
+   8. PORTADAS (imágenes de libros)
+   El ancho se controla con la variable --ancho desde el JS.
+   ========================================================================== */
+.portada {
+  display: block;
+  width: var(--ancho, 100%);
+  height: auto;
+}
+
+/* La foto de la agenda ocupa todo el recuadro; las portadas no se recortan */
+.detalle-foto > img:not(.portada) { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ==========================================================================
+   9. CATÁLOGO DE LIBROS
+   ========================================================================== */
+.catalogo, .autores { padding: clamp(22px, 3vw, 56px) 3.33% 5vw; }
+.catalogo-etiquetas { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin: 24px 0; }
+.composicion { position: relative; aspect-ratio: 1.36; }
+.libro {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+}
+.libro:hover, .libro:focus-visible { z-index: 2; }
+.libro-numero {
+  display: block;
+  margin-bottom: 4px;
+  font: clamp(16px, 1.53vw, 24px)/1 var(--serif);
+  text-align: right;
+}
+.libro-pie { display: none; }
+
+/* Círculo de precio que sigue al cursor */
+.precio-flotante {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: clamp(56px, 5.56vw, 88px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #111;
+  pointer-events: none;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   10. DETALLE DE LIBRO
+   ========================================================================== */
+.detalle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 64px; }
+.detalle-galeria { padding-top: 2.5vw; }
+.detalle-numero { padding-right: 12px; text-align: right; font: 30px var(--serif); }
+.detalle-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 720 / 686;
+  overflow: hidden;
+  background: #eeeee8;
+}
+.detalle-foto > img { width: 100%; height: 100%; object-fit: cover; }
+.detalle-foto > img.portada { width: auto; height: 85%; max-width: 70%; object-fit: contain; }
+.detalle-leyenda { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 16px; }
+.detalle-volver { display: inline-grid; width: 48px; height: 48px; place-items: center; margin: 18px; font-size: 32px; }
+.detalle-info { padding: clamp(32px, 6.65vw, 120px) 5vw 0; }
+.detalle-info h1, .editorial-texto h1 { margin: 4px 0 20px; font: clamp(38px, 3.9vw, 68px)/1.05 var(--serif); }
+.detalle-descripcion { border-top: 1px solid var(--linea); padding-top: 20px; font-size: 17px; line-height: 1.65; }
+.ficha-tecnica {
+  display: grid;
+  grid-template-columns: minmax(115px, 25%) 1fr;
+  gap: 4px 12px;
+  margin-top: clamp(24px, 5.6vw, 96px);
+  padding: 12px 0;
+  border-block: 1px solid var(--linea);
+}
+.ficha-tecnica dt { font-weight: 600; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: clamp(24px, 5.7vw, 100px); }
+
+
+/* ==========================================================================
+   11. BOTONES, PÍLDORAS Y CANTIDAD
+   ========================================================================== */
+.cantidad { display: inline-flex; align-items: stretch; border: 1px solid var(--grafito); border-radius: 999px; }
+.cantidad button { width: 44px; border-radius: 999px; }
+.cantidad output { display: grid; min-width: 40px; place-items: center; border-inline: 1px solid var(--grafito); }
+
+.cerrar { width: 44px; font-size: 25px; font-weight: 300; }
+
+.pildora {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  border: 1px solid var(--grafito);
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 600;
+}
+.pildora:hover, .pildora:active,
+.pildora.coral { border-color: var(--coral); background: var(--coral); color: #111; }
+.pildora.coral:hover { background: #ff8965; }
+.pildora.coral:active { background: #f4673b; }
+
+
+/* ==========================================================================
+   12. AUTORES
+   ========================================================================== */
+.autores .titulo-grande { margin-bottom: 18px; }
+.abecedario {
+  display: grid;
+  grid-template-columns: repeat(27, minmax(0, 1fr));
+  border-top: 1px solid var(--linea);
+}
+.abecedario button[aria-pressed="true"] { color: var(--naranja-texto); text-decoration: underline; }
+.autores-columnas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+.grupo-autor + .grupo-autor { margin-top: 36px; }
+.grupo-autor h2 { margin-bottom: 10px; font: 48px/1 var(--serif); }
+.grupo-autor li { font-size: 18px; }
+.retrato { visibility: hidden; width: 128px; aspect-ratio: 128 / 160; object-fit: cover; }
+.ana:hover .retrato, .ana:focus-within .retrato { visibility: visible; }
+
+
+/* ==========================================================================
+   13. MI CUENTA (formularios)
+   ========================================================================== */
+.cuenta { width: min(calc(100% - 48px), 800px); margin: 0 auto; padding: clamp(46px, 5.55vw, 90px) 0 80px; }
+.cuenta h1 { margin-bottom: 32px; font: 42px/1.1 var(--serif); }
+.cuenta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5.55vw, 80px); }
+.cuenta > .nota { margin-top: 20px; }
+.formulario { display: grid; align-content: start; gap: 14px; }
+.formulario .pildora { justify-self: start; }
+.casilla { display: flex; min-height: 44px; align-items: center; gap: 8px; cursor: pointer; }
+
+
+/* ==========================================================================
+   14. QUIÉNES SOMOS Y NEWSLETTER
+   ========================================================================== */
+.editorial { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 7.4vw 0 3.7vw; }
+.editorial-foto { aspect-ratio: 720 / 807; overflow: hidden; background: #e8e8e3; }
+.editorial-foto img { width: 100%; height: 100%; object-fit: cover; }
+.editorial-texto { padding: 12px 5.56vw 0; font-size: 18px; line-height: 1.7; }
+.editorial-texto p + p { margin-top: 20px; }
+
+.newsletter { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 30px 5.56vw; border: 1px solid var(--linea); }
+.newsletter h2 { font: 44px/1.1 var(--serif); }
+.newsletter p { margin-top: 10px; }
+.newsletter-fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.newsletter-fila label { flex: 1 1 180px; }
+
+
+/* ==========================================================================
+   15. PIE DE PÁGINA
+   ========================================================================== */
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  min-height: 56px;
+  padding: 0 3.33%;
+  border-top: 1px solid var(--linea);
+}
+.pie-marca {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pie-enlaces { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.3vw, 36px); font-size: 12px; }
+.pie-enlaces a { display: inline-flex; align-items: center; min-height: 44px; }
+
+
+/* ==========================================================================
+   16. BOLSA (panel lateral)
+   ========================================================================== */
+dialog { color: inherit; background: var(--papel); }
+dialog::backdrop { background: rgb(0 0 0 / 28%); }
+body:has(dialog[open]) { overflow: hidden; }
+
+.bolsa {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 490px);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.panel { display: flex; flex-direction: column; height: 100%; }
+.panel-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.panel > .panel-cabecera { padding: 16px 28px; border-bottom: 1px solid var(--grafito); }
+.panel-cabecera h2 { font: 24px/1.2 var(--sans); letter-spacing: -.04em; }
+.panel-cuerpo { flex: 1; min-height: 0; overflow: auto; padding: 0 24px; }
+.panel-pie { padding: 14px 24px; border-top: 1px solid var(--grafito); text-align: center; }
+.panel-pie .nota { text-align: left; }
+.subtotal { display: flex; justify-content: space-between; font-weight: 700; }
+
+.bolsa-vacia { display: grid; align-content: center; gap: 15px; min-height: 100%; padding: 24px 0 8vh; text-align: center; }
+.bolsa-vacia h3 { font: 28px/1.1 var(--serif); }
+.bolsa-vacia p { color: var(--naranja-texto); }
+
+.linea-bolsa { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
+.linea-bolsa a { font: 26px/1.1 var(--serif); }
+.linea-bolsa p { margin: 6px 0; }
+.linea-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.miniatura { display: grid; place-items: center; overflow: hidden; }
+
+
+/* ==========================================================================
+   17. BUSCADOR
+   ========================================================================== */
+.buscador { width: min(92vw, 600px); max-height: 85dvh; padding: 0; border: 1px solid var(--grafito); }
+.buscador-interior { padding: 24px; }
+.buscador h2 { font: 40px/1 var(--serif); }
+.buscador label { display: block; margin-top: 20px; }
+#total-resultados { margin: 12px 0; }
+#resultados a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-top: 1px solid var(--linea);
+}
+
+
+/* ==========================================================================
+   18. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .abecedario { grid-template-columns: repeat(14, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .logo { width: 48px; height: 48px; margin-bottom: -4px; }
+  .barra { padding-left: 16px; }
+  .desplegable { box-shadow: 0 6px 15px rgb(0 0 0 / 10%); padding-left: 14px; }
+
+  .novedades-grid, .composicion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .composicion { display: grid; gap: 26px 20px; aspect-ratio: auto; }
+  .libro { position: relative; top: auto; left: auto; width: 100%; }
+  .libro-pie { display: block; margin-top: 8px; }
+
+  .detalle, .cuenta-grid, .editorial, .newsletter { grid-template-columns: 1fr; }
+  .detalle-info { padding: 20px 5vw 0; }
+  .autores-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abecedario { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+}
+
+
+/* ==========================================================================
+   19. MOVIMIENTO REDUCIDO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .marquesina-pista { animation: none; }
+  [data-pausa] { display: none; }
+}
