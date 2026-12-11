@@ -32,7 +32,7 @@ const consulta = document.querySelector("#consulta");
 
 
 /* ==========================================================================
-   2. IMÁGENES (rutas para rellenar a mano)
+   2. IMÁGENES 
    Las portadas de cada libro están en el apartado 3 (campo "imagen").
    El logo está en index.html.
    ========================================================================== */
@@ -44,7 +44,7 @@ const IMAGENES = {
   oficina: "img/blackie-oficina-1023x1536.jpg",
 
   // Autores: retrato de Ana Alba (aparece al pasar el cursor)
-  retratoAna: "img/RetratoAna.jpg"   // CAMBIA la extensión si no es .png
+  retratoAna: "img/RetratoAna.jpg"  
 };
 
 
